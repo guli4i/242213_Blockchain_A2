@@ -1,57 +1,30 @@
-# Sample Hardhat 3 Project (`node:test` and `viem`)
+# Workshop Booking - Blockchain Practices, Assignment 2
 
-This project showcases a Hardhat 3 project using the native Node.js test runner (`node:test`) and the `viem` library for Ethereum interactions.
+Student ID: 242213
 
-To learn more about Hardhat 3, please visit the [Getting Started guide](https://hardhat.org/docs/getting-started#getting-started-with-hardhat-3). To share your feedback, join our [Hardhat 3](https://hardhat.org/hardhat3-telegram-group) Telegram group or [open an issue](https://github.com/NomicFoundation/hardhat/issues/new) in our GitHub issue tracker.
+| Parameter | Formula | Value |
+|---|---|---|
+| n | last two digits of the ID | 13 |
+| C (capacity) | 10 + (n mod 6) | 11 |
+| P (price per seat) | 1 + (n mod 4) | 2 |
 
-## Project Overview
+## Setup
 
-This example project includes:
-
-- A simple Hardhat configuration file.
-- Foundry-compatible Solidity unit tests.
-- TypeScript integration tests using [`node:test`](https://nodejs.org/api/test.html), the new Node.js native test runner, and [`viem`](https://viem.sh/).
-- Examples demonstrating how to connect to different types of networks, including locally simulating OP mainnet.
-
-## Usage
-
-### Running Tests
-
-To run all the tests in the project, execute the following command:
+Requires Node.js 22 or later. Exact dependency versions are pinned in `package-lock.json`.
 
 ```shell
-npx hardhat test
-```
-
-You can also selectively run the Solidity or `node:test` tests:
-
-```shell
-npx hardhat test solidity
+npm ci
+npx hardhat compile
 npx hardhat test nodejs
+npx hardhat test nodejs --coverage
 ```
 
-### Make a deployment to Sepolia
+Main tools: Hardhat 3, Solidity 0.8.39, OpenZeppelin Contracts 5.4.0.
 
-This project includes an example Ignition module to deploy the contract. You can deploy this module to a locally simulated chain or to Sepolia.
+## Contents
 
-To run the deployment to a local chain:
-
-```shell
-npx hardhat ignition deploy ignition/modules/Counter.ts
-```
-
-To run the deployment to Sepolia, you need an account with funds to send the transaction. The provided Hardhat configuration includes a Configuration Variable called `SEPOLIA_PRIVATE_KEY`, which you can use to set the private key of the account you want to use.
-
-You can set the `SEPOLIA_PRIVATE_KEY` variable using the `hardhat-keystore` plugin or by setting it as an environment variable.
-
-To set the `SEPOLIA_PRIVATE_KEY` config variable using `hardhat-keystore`:
-
-```shell
-npx hardhat keystore set SEPOLIA_PRIVATE_KEY
-```
-
-After setting the variable, you can run the deployment with the Sepolia network:
-
-```shell
-npx hardhat ignition deploy --network sepolia ignition/modules/Counter.ts
-```
+- `contracts/WorkshopBooking.sol` - baseline contract
+- `contracts/BookingMath.sol` - cost calculation library
+- `test/WorkshopBooking.ts` - scenarios T1-T10
+- `evidence/` - saved test and coverage output
+- `docs/` - Part A design

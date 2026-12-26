@@ -1,0 +1,52 @@
+No contracts to compile
+
+Running node:test tests
+
+  WorkshopBooking
+    T1 Constructor
+      ✔ sets owner, capacity and price and starts with no bookings (85ms)
+      ✔ rejects zero capacity
+      ✔ rejects zero price
+    T2 Grant succeeds
+      ✔ adds credits to student A and emits CreditsGranted
+    T3 Grant rejects
+      ✔ rejects a grant from a non-owner
+      ✔ rejects a grant to the zero address
+      ✔ rejects a grant of zero credits
+    T4 First booking
+      ✔ charges A, updates all counts and emits SeatsBooked
+    T5 Repeat booking
+      ✔ accumulates A's seats and leaves student B unchanged
+    T6 Zero booking
+      ✔ rejects book(0)
+    T7 Credit limit
+      ✔ rejects a booking one credit short while seats are available
+    T8 Capacity limit
+      ✔ rejects one seat above the remaining capacity despite enough credits
+      ✔ rejects a huge quantity with the capacity error, not an overflow
+    T9 Partial cancellation
+      ✔ refunds one of two seats, updates all counts and emits SeatsCancelled
+    T10 Cancel rejects
+      ✔ rejects cancel(0)
+      ✔ rejects cancelling more seats than the caller booked
+      ✔ rejects cancellation by an account with no booking
+
+
+  17 passing (3489ms)
+
+Saved html report to C:\Users\Ернар\Desktop\blockchain\242213_Blockchain_A2\coverage\html
+╔════════════════════════════════════════════════════════════════════════╗
+║                            Coverage Report                             ║
+╚════════════════════════════════════════════════════════════════════════╝
+╔════════════════════════════════════════════════════════════════════════╗
+║ File Coverage                                                          ║
+╟───────────────────────────────┬────────┬─────────────┬─────────────────╢
+║ File Path                     │ Line % │ Statement % │ Uncovered Lines ║
+╟───────────────────────────────┼────────┼─────────────┼─────────────────╢
+║ contracts\BookingMath.sol     │ 100.00 │ 100.00      │ -               ║
+║ contracts\WorkshopBooking.sol │ 100.00 │ 100.00      │ -               ║
+╟───────────────────────────────┼────────┼─────────────┼─────────────────╢
+║ Total                         │ 100.00 │ 100.00      │                 ║
+╚═══════════════════════════════╧════════╧═════════════╧═════════════════╝
+
+
