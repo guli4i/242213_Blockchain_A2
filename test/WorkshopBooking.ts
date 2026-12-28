@@ -15,7 +15,7 @@ const C = 11n; // capacity: 10 + (13 mod 6)
 const P = 2n; // price per seat: 1 + (13 mod 4)
 
 // Every contract listed here runs through the same T1-T10 scenarios.
-const CONTRACTS = ["WorkshopBooking"] as const;
+const CONTRACTS = ["WorkshopBooking", "WorkshopBookingImmutable"] as const;
 
 const { viem, networkHelpers } = await network.create();
 const [owner, studentA, studentB] = await viem.getWalletClients();

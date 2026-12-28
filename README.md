@@ -25,8 +25,9 @@ Main tools: Hardhat 3, Solidity 0.8.39, OpenZeppelin Contracts 5.4.0.
 ## Contents
 
 - `contracts/WorkshopBooking.sol` - baseline contract
+- `contracts/WorkshopBookingImmutable.sol` - same contract with an immutable price, for the gas comparison
 - `contracts/BookingMath.sol` - cost calculation library
-- `test/WorkshopBooking.ts` - scenarios T1-T10
+- `test/WorkshopBooking.ts` - scenarios T1-T10, run against both contracts
 - `scripts/deploy.ts` - local deployment, then grant, book and cancel
 - `evidence/` - saved test, coverage and deployment output
 - `docs/` - Part A design
