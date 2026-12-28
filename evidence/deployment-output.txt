@@ -1,0 +1,37 @@
+
+Chain ID:         31337
+Contract address: 0x5FbDB2315678afecb367f032d93F642f64180aa3
+Owner:            0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266
+Student A:        0x70997970c51812dc3a010c7d01b50e0d17dc79c8
+Constructor args: C = 11, P = 2
+Deployment tx:    0x331a366df3a6c97b232b68f96a130b23ac8978cd096c8d948e65713ab7ef6690
+Status, gasUsed:  success 826981n
+State:            { creditsA: 0n, seatsA: 0n, totalBooked: 0n, availableSeats: 11n }
+
+Owner: grantCredits(A, 6)
+  tx:      0x94923bbe6ed99d31d8bef41840f54c3279b5b823df48aa456690983a367bab11
+  gasUsed: 48588n
+  event:   CreditsGranted { student: '0x70997970C51812dc3A010C7d01b50e0d17dc79C8', amount: 6n }
+  state:   { creditsA: 6n, seatsA: 0n, totalBooked: 0n, availableSeats: 11n }
+
+Student A: book(2)
+  tx:      0xb9ada4b2396ae3f90a1c52e28a73a70f85330f84e1814555bebf9bfd868c63fb
+  gasUsed: 78546n
+  event:   SeatsBooked {
+  student: '0x70997970C51812dc3A010C7d01b50e0d17dc79C8',
+  quantity: 2n,
+  totalCost: 4n
+}
+  state:   { creditsA: 2n, seatsA: 2n, totalBooked: 2n, availableSeats: 9n }
+
+Student A: cancel(1)
+  tx:      0xa8e45fd25de6795dfe5a2df54cf39ea936254299a7155a5fe2a605cb4e70a618
+  gasUsed: 41911n
+  event:   SeatsCancelled {
+  student: '0x70997970C51812dc3A010C7d01b50e0d17dc79C8',
+  quantity: 1n,
+  refund: 2n
+}
+  state:   { creditsA: 4n, seatsA: 1n, totalBooked: 1n, availableSeats: 10n }
+
+Saved evidence/deployment-trace.json

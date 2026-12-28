@@ -17,6 +17,7 @@ npm ci
 npx hardhat compile
 npx hardhat test nodejs
 npx hardhat test nodejs --coverage
+npx hardhat run scripts/deploy.ts
 ```
 
 Main tools: Hardhat 3, Solidity 0.8.39, OpenZeppelin Contracts 5.4.0.
@@ -26,5 +27,6 @@ Main tools: Hardhat 3, Solidity 0.8.39, OpenZeppelin Contracts 5.4.0.
 - `contracts/WorkshopBooking.sol` - baseline contract
 - `contracts/BookingMath.sol` - cost calculation library
 - `test/WorkshopBooking.ts` - scenarios T1-T10
-- `evidence/` - saved test and coverage output
+- `scripts/deploy.ts` - local deployment, then grant, book and cancel
+- `evidence/` - saved test, coverage and deployment output
 - `docs/` - Part A design
