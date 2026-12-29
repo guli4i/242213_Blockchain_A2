@@ -18,6 +18,7 @@ npx hardhat compile
 npx hardhat test nodejs
 npx hardhat test nodejs --coverage
 npx hardhat run scripts/deploy.ts
+npx hardhat run scripts/compare-gas.ts
 ```
 
 Main tools: Hardhat 3, Solidity 0.8.39, OpenZeppelin Contracts 5.4.0.
@@ -29,5 +30,6 @@ Main tools: Hardhat 3, Solidity 0.8.39, OpenZeppelin Contracts 5.4.0.
 - `contracts/BookingMath.sol` - cost calculation library
 - `test/WorkshopBooking.ts` - scenarios T1-T10, run against both contracts
 - `scripts/deploy.ts` - local deployment, then grant, book and cancel
+- `scripts/compare-gas.ts` - gas of deployment and first book(1) for both versions
 - `evidence/` - saved test, coverage and deployment output
 - `docs/` - Part A design

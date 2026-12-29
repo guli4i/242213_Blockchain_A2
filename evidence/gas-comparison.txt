@@ -1,0 +1,6 @@
+
+{
+  baseline: { deploy: 826981n, book: 78546n },
+  immutable: { deploy: 823653n, book: 76446n }
+}
+book(1) difference: -2100n gas, -2.67 %
